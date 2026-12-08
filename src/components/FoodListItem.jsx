@@ -1,4 +1,4 @@
-function FoodListItem({ item }) {
+function FoodListItem({ item,onDelete }) {
   const { imgUrl, title, calorie, content } = item;
 
   return (
@@ -7,6 +7,7 @@ function FoodListItem({ item }) {
       <div>{title}</div>
       <div>{calorie}</div>
       <div>{content}</div>
+      <button onClick = {()=>onDelete(item.id)}>삭제</button>
     </div>
   );
 }
