@@ -34,6 +34,23 @@ function App() {
     setItems((prevItems)=>[newItem,...prevItems])
     setIsCreateModalOpen(false)
   }
+
+  const handleUpdate = (id, data)=>{
+    const targetIndex = items.findIndex((item)=>item.id === id);
+    const now = new Date()
+    const newItem = {
+      ...items[targetIndex], 
+      ...data,
+      updatedAt: now.valueOf(),
+    };
+    const newItems = [
+      ...items.slice(0, targetIndex),
+      newItem,
+      ...items.slice(targetIndex+1),
+    ];
+    setItems(newItems)
+  }
+
   const handleDelete=(id)=>{
     const nextItems = items.filter((item)=>item.id !== id)
     setItems(nextItems)
@@ -49,7 +66,7 @@ function App() {
         <h2>food 추가</h2>
          <CreateFoodForm onSubmit={handleCreate} />
       </Modal>
-      <FoodList items={resultItems} onDelete={handleDelete}/>
+      <FoodList items={resultItems} onUpdate={handleUpdate} onDelete={handleDelete}/>
     </div>
   );
 }
