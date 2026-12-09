@@ -1,7 +1,8 @@
-export default function CreateFoodForm(){
+export default function CreateFoodForm({onSubmit}){
     const submit =(formData)=>{
     const data = Object.fromEntries(formData.entries())
     console.log(data)
+    onSubmit(data)
   };
   return(
     <form action={submit}>

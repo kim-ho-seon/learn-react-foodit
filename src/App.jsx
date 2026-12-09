@@ -23,6 +23,17 @@ function App() {
 
   const handleKeywordChange = (e) => setKeyword(e.target.value)
 
+  const handleCreate=(data)=>{
+    const now = new Date();
+    const newItem = {
+      id: items.length+1,
+      ...data,
+      createdAt: now.valueOf(),
+      updatedAt: now.valueOf()
+    }
+    setItems((prevItems)=>[newItem,...prevItems])
+    setIsCreateModalOpen(false)
+  }
   const handleDelete=(id)=>{
     const nextItems = items.filter((item)=>item.id !== id)
     setItems(nextItems)
@@ -36,7 +47,7 @@ function App() {
       <button onClick={()=>{setIsCreateModalOpen(true)}}>추가하기</button>
       <Modal isOpen={isCreateModalOpen} onClose={()=>setIsCreateModalOpen(false)}>
         <h2>food 추가</h2>
-         <CreateFoodForm />
+         <CreateFoodForm onSubmit={handleCreate} />
       </Modal>
       <FoodList items={resultItems} onDelete={handleDelete}/>
     </div>
