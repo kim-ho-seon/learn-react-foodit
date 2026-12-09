@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import FoodList from './components/FoodList';
 import mockItems from './mock.json';
+import Modal from './components/Modal';
+import CreateFoodForm from './CreateFoodForm';
 
 function App() {
   const [items, setItems] = useState(mockItems)
   const [order, setOrder] = useState('createdAt')
   const [keyword, setKeyword] = useState('')
+  const [isCreateModalOpen,setIsCreateModalOpen] = useState(false)
   
   const handleLatestClick = () => setOrder('createdAt');
   const handleCalorieClick = () => setOrder('calorie');
@@ -30,6 +33,11 @@ function App() {
       <input type="text" value={keyword} onChange={handleKeywordChange}/>
       <button onClick={handleLatestClick}>최신순</button>
       <button onClick={handleCalorieClick}>칼로리순</button>
+      <button onClick={()=>{setIsCreateModalOpen(true)}}>추가하기</button>
+      <Modal isOpen={isCreateModalOpen} onClose={()=>setIsCreateModalOpen(false)}>
+        <h2>food 추가</h2>
+         <CreateFoodForm />
+      </Modal>
       <FoodList items={resultItems} onDelete={handleDelete}/>
     </div>
   );
