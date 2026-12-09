@@ -2,7 +2,7 @@ import { useState } from 'react';
 import FoodList from './components/FoodList';
 import mockItems from './mock.json';
 import Modal from './components/Modal';
-import CreateFoodForm from './CreateFoodForm';
+import CreateFoodForm from './components/CreateFoodForm';
 
 function App() {
   const [items, setItems] = useState(mockItems)
