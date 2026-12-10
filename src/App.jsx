@@ -7,12 +7,14 @@ import Button from "./components/Button";
 import styles from "./App.module.css";
 import Layout from "./components/Layout";
 import Input from "./components/Input";
+import LocaleContext from "./contexts/LocaleContext";
 
 function App() {
   const [items, setItems] = useState(mockItems);
   const [order, setOrder] = useState("createdAt");
   const [keyword, setKeyword] = useState("");
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [locale, setLocale] = useState("ko");
 
   const handleLatestClick = () => setOrder("createdAt");
   const handleCalorieClick = () => setOrder("calorie");
@@ -57,24 +59,26 @@ function App() {
   };
 
   return (
-    <Layout>
-      <div className={styles.header}>
-        <Input variant="search" type="text" value={keyword} onChange={handleKeywordChange} placeholder="검색어를 입력해주세요" />
-        <div className={styles.buttonContainer}>
-          <button className={`${styles.filter} ${order === "createdAt" ? styles.active : ""}`} onClick={handleLatestClick}>
-            최신순
-          </button>
-          <button className={`${styles.filter} ${order === "calorie" ? styles.active : ""}`} onClick={handleCalorieClick}>
-            칼로리순
-          </button>
-          <Button onClick={() => setIsCreateModalOpen(true)}>추가하기</Button>
-          <Modal title="칼로리 기록하기" isOpen={isCreateModalOpen} onClose={() => setIsCreateModalOpen(false)}>
-            <CreateFoodForm onSubmit={handleCreate} />
-          </Modal>
+    <LocaleContext.Provider value={locale}>
+      <Layout>
+        <div className={styles.header}>
+          <Input variant="search" type="text" value={keyword} onChange={handleKeywordChange} placeholder="검색어를 입력해주세요" />
+          <div className={styles.buttonContainer}>
+            <button className={`${styles.filter} ${order === "createdAt" ? styles.active : ""}`} onClick={handleLatestClick}>
+              최신순
+            </button>
+            <button className={`${styles.filter} ${order === "calorie" ? styles.active : ""}`} onClick={handleCalorieClick}>
+              칼로리순
+            </button>
+            <Button onClick={() => setIsCreateModalOpen(true)}>추가하기</Button>
+            <Modal title="칼로리 기록하기" isOpen={isCreateModalOpen} onClose={() => setIsCreateModalOpen(false)}>
+              <CreateFoodForm onSubmit={handleCreate} />
+            </Modal>
+          </div>
         </div>
-      </div>
-      <FoodList items={resultItems} onUpdate={handleUpdate} onDelete={handleDelete} />
-    </Layout>
+        <FoodList items={resultItems} onUpdate={handleUpdate} onDelete={handleDelete} />
+      </Layout>
+    </LocaleContext.Provider>
   );
 }
 
