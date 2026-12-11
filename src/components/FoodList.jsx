@@ -1,14 +1,14 @@
-import {useContext, useState} from "react";
+import {useState} from "react";
 import Modal from "./Modal";
 import EditFoodForm from "./EditFoodForm";
 import Button from "./Button";
 import placeholderImage from "../assets/placeholder.png";
 import styles from "./FoodList.module.css";
-import LocaleContext from "../contexts/LocaleContext";
+import {useLocale} from "../contexts/LocaleContext";
 
 function FoodListItem({item, onUpdate, onDelete}) {
   const {imgUrl, title, calorie, content} = item;
-  const locale = useContext(LocaleContext);
+  const locale = useLocale();
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const handleEditFormSubmit = (data) => {
     onUpdate(item.id, data);

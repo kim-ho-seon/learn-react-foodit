@@ -7,14 +7,15 @@ import Button from "./components/Button";
 import styles from "./App.module.css";
 import Layout from "./components/Layout";
 import Input from "./components/Input";
-import LocaleContext from "./contexts/LocaleContext";
+import {LocaleProvider} from "./contexts/LocaleContext";
 
 function App() {
   const [items, setItems] = useState(mockItems);
   const [order, setOrder] = useState("createdAt");
   const [keyword, setKeyword] = useState("");
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
-  const [locale, setLocale] = useState("ko");
+  // localeProvider에서 관리
+  // const [locale, setLocale] = useState("ko");
 
   const handleLatestClick = () => setOrder("createdAt");
   const handleCalorieClick = () => setOrder("calorie");
@@ -59,7 +60,7 @@ function App() {
   };
 
   return (
-    <LocaleContext.Provider value={locale}>
+    <LocaleProvider defaultValue="ko">
       <Layout>
         <div className={styles.header}>
           <Input variant="search" type="text" value={keyword} onChange={handleKeywordChange} placeholder="검색어를 입력해주세요" />
@@ -78,7 +79,7 @@ function App() {
         </div>
         <FoodList items={resultItems} onUpdate={handleUpdate} onDelete={handleDelete} />
       </Layout>
-    </LocaleContext.Provider>
+    </LocaleProvider>
   );
 }
 
