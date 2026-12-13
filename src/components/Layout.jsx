@@ -17,10 +17,10 @@ function Layout({children}) {
       <div className={styles.footer}>
         <div className={styles.footerContent}>
           <img className={styles.textLogo} src={textLogo} alt="Foodit" />
-          <LocaleSelect />
           <span>
             {t("terms of service")} | {t("privacy policy")}
           </span>
+          <LocaleSelect />
         </div>
       </div>
     </div>

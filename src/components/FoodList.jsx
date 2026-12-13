@@ -4,12 +4,10 @@ import EditFoodForm from "./EditFoodForm";
 import Button from "./Button";
 import placeholderImage from "../assets/placeholder.png";
 import styles from "./FoodList.module.css";
-import {useLocale} from "../contexts/LocaleContext";
 import useTranslate from "../hooks/useTranslate";
 
 function FoodListItem({item, onUpdate, onDelete}) {
   const {imgUrl, title, calorie, content} = item;
-  const locale = useLocale();
   const t = useTranslate();
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const handleEditFormSubmit = (data) => {
@@ -38,9 +36,6 @@ function FoodListItem({item, onUpdate, onDelete}) {
               {t("delete button")}
             </Button>
           </div>
-          <p>
-            {t("current language")} : {locale}
-          </p>
         </div>
       </div>
     </div>

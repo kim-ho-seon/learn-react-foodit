@@ -7,16 +7,17 @@ import Button from "./components/Button";
 import styles from "./App.module.css";
 import Layout from "./components/Layout";
 import Input from "./components/Input";
-import {LocaleProvider} from "./contexts/LocaleContext";
+import useTranslate from "./hooks/useTranslate";
 
 function App() {
   const [items, setItems] = useState(mockItems);
   const [order, setOrder] = useState("createdAt");
   const [keyword, setKeyword] = useState("");
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+
   // localeProvider에서 관리
   // const [locale, setLocale] = useState("ko");
-
+  const t = useTranslate();
   const handleLatestClick = () => setOrder("createdAt");
   const handleCalorieClick = () => setOrder("calorie");
 
@@ -60,26 +61,24 @@ function App() {
   };
 
   return (
-    <LocaleProvider defaultValue="ko">
-      <Layout>
-        <div className={styles.header}>
-          <Input variant="search" type="text" value={keyword} onChange={handleKeywordChange} placeholder="검색어를 입력해주세요" />
-          <div className={styles.buttonContainer}>
-            <button className={`${styles.filter} ${order === "createdAt" ? styles.active : ""}`} onClick={handleLatestClick}>
-              최신순
-            </button>
-            <button className={`${styles.filter} ${order === "calorie" ? styles.active : ""}`} onClick={handleCalorieClick}>
-              칼로리순
-            </button>
-            <Button onClick={() => setIsCreateModalOpen(true)}>추가하기</Button>
-            <Modal title="칼로리 기록하기" isOpen={isCreateModalOpen} onClose={() => setIsCreateModalOpen(false)}>
-              <CreateFoodForm onSubmit={handleCreate} />
-            </Modal>
-          </div>
+    <Layout>
+      <div className={styles.header}>
+        <Input variant="search" type="text" value={keyword} onChange={handleKeywordChange} placeholder={t("search placeholder")} />
+        <div className={styles.buttonContainer}>
+          <button className={`${styles.filter} ${order === "createdAt" ? styles.active : ""}`} onClick={handleLatestClick}>
+            {t("sort by latest")}
+          </button>
+          <button className={`${styles.filter} ${order === "calorie" ? styles.active : ""}`} onClick={handleCalorieClick}>
+            {t("sort by calories")}
+          </button>
+          <Button onClick={() => setIsCreateModalOpen(true)}>{t("create button")}</Button>
+          <Modal title={t("add calories")} isOpen={isCreateModalOpen} onClose={() => setIsCreateModalOpen(false)}>
+            <CreateFoodForm onSubmit={handleCreate} />
+          </Modal>
         </div>
-        <FoodList items={resultItems} onUpdate={handleUpdate} onDelete={handleDelete} />
-      </Layout>
-    </LocaleProvider>
+      </div>
+      <FoodList items={resultItems} onUpdate={handleUpdate} onDelete={handleDelete} />
+    </Layout>
   );
 }
 
