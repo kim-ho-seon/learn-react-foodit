@@ -4,13 +4,15 @@ import styles from "./CreateFoodForm.module.css";
 import placeholderImage from "../assets/placeholder.png";
 import Input from "./Input";
 import Textarea from "./Textarea";
+import useTranslate from "../hooks/useTranslate";
 
 export default function CreateFoodForm({onSubmit}) {
   // title input의 실제 DOM 노드에 접근하기 위한 ref
   const inputRef = useRef(null);
+  const t = useTranslate();
   const submit = (formData) => {
     const data = Object.fromEntries(formData.entries());
-    console.log(data);
+    // console.log(data);
     onSubmit(data);
   };
   // 의존성 배열이 []라서 처음 렌더링(마운트)된 직후 한 번만 실행
@@ -27,14 +29,14 @@ export default function CreateFoodForm({onSubmit}) {
         <img className={styles.image} src={placeholderImage} alt="image" />
         <div className={styles.inputContainer}>
           <div className={styles.titleContainer}>
-            <Input className={styles.title} type="text" name="title" placeholder="음식 이름" ref={inputRef} />
-            <Input className={styles.calorie} type="number" name="calorie" placeholder="칼로리 (KCal)" />
+            <Input className={styles.title} type="text" name="title" placeholder={t("enter food name placeholder")} ref={inputRef} />
+            <Input className={styles.calorie} type="number" name="calorie" placeholder={t("enter calories placeholder")} />
           </div>
-          <Textarea className={styles.content} name="content" id="" placeholder="내용을 입력하세요."></Textarea>
+          <Textarea className={styles.content} name="content" id="" placeholder={t("enter content placeholder")}></Textarea>
         </div>
       </div>
       <div className={styles.buttonContainer}>
-        <Button>작성완료</Button>
+        <Button>{t("submit button")}</Button>
       </div>
     </form>
   );

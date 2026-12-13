@@ -5,10 +5,12 @@ import Button from "./Button";
 import placeholderImage from "../assets/placeholder.png";
 import styles from "./FoodList.module.css";
 import {useLocale} from "../contexts/LocaleContext";
+import useTranslate from "../hooks/useTranslate";
 
 function FoodListItem({item, onUpdate, onDelete}) {
   const {imgUrl, title, calorie, content} = item;
   const locale = useLocale();
+  const t = useTranslate();
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const handleEditFormSubmit = (data) => {
     onUpdate(item.id, data);
@@ -27,16 +29,18 @@ function FoodListItem({item, onUpdate, onDelete}) {
           <div className={styles.date}>{new Date(item.updatedAt).toLocaleDateString()}</div>
           <div className={styles.buttonContainer}>
             <Button variant="outlinePrimary" onClick={() => setIsEditModalOpen(true)}>
-              수정
+              {t("edit button")}
             </Button>
-            <Modal title="칼로리 수정하기" isOpen={isEditModalOpen} onClose={() => setIsEditModalOpen(false)}>
+            <Modal title={t("edit calories")} isOpen={isEditModalOpen} onClose={() => setIsEditModalOpen(false)}>
               <EditFoodForm initialValue={item} onSubmit={handleEditFormSubmit} />
             </Modal>
             <Button variant="outlineSecondary" onClick={() => onDelete(item.id)}>
-              삭제
+              {t("delete button")}
             </Button>
           </div>
-          <p>현재 언어 : {locale}</p>
+          <p>
+            {t("current language")} : {locale}
+          </p>
         </div>
       </div>
     </div>

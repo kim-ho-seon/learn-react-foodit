@@ -1,8 +1,10 @@
 import {createPortal} from "react-dom";
 import closeIcon from "../assets/close.svg";
 import styles from "./Modal.module.css";
+import useTranslate from "../hooks/useTranslate";
 
 export default function Modal({title, isOpen, onClose, children}) {
+  const t = useTranslate();
   if (!isOpen) {
     return null;
   }
@@ -11,7 +13,7 @@ export default function Modal({title, isOpen, onClose, children}) {
       <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
         <div className={styles.header}>
           <span className={styles.title}>{title}</span>
-          <img className={styles.closeButton} src={closeIcon} alt="close" onClick={onClose} />
+          <img className={styles.closeButton} src={closeIcon} alt={t("close")} onClick={onClose} />
         </div>
         {children}
       </div>

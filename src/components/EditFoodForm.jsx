@@ -4,12 +4,14 @@ import Input from "./Input";
 import Textarea from "./Textarea";
 import placeholderImage from "../assets/placeholder.png";
 import styles from "./EditFoodForm.module.css";
+import useTranslate from "../hooks/useTranslate";
 
 export default function EditFoodForm({initialValue, onSubmit}) {
   const inputRef = useRef(null);
+  const t = useTranslate();
   const submit = (formData) => {
     const data = Object.fromEntries(formData.entries());
-    console.log(data);
+    // console.log(data);
     onSubmit(data);
   };
 
@@ -29,16 +31,27 @@ export default function EditFoodForm({initialValue, onSubmit}) {
               type="text"
               name="title"
               defaultValue={initialValue.title}
-              placeholder="이름을 입력하세요."
+              placeholder={t("enter food name placeholder")}
               ref={inputRef}
             />
-            <Input className={styles.calorie} type="number" name="calorie" defaultValue={initialValue.calorie} placeholder="KCal." />
+            <Input
+              className={styles.calorie}
+              type="number"
+              name="calorie"
+              defaultValue={initialValue.calorie}
+              placeholder={t("enter calories placeholder")}
+            />
           </div>
-          <Textarea className={styles.content} name="content" defaultValue={initialValue.content} placeholder="내용을 입력하세요."></Textarea>
+          <Textarea
+            className={styles.content}
+            name="content"
+            defaultValue={initialValue.content}
+            placeholder={t("enter content placeholder")}
+          ></Textarea>
         </div>
       </div>
       <div className={styles.buttonContainer}>
-        <Button>작성완료</Button>
+        <Button>{t("submit button")}</Button>
       </div>
     </form>
   );
