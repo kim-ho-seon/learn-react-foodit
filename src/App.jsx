@@ -9,11 +9,14 @@ import Input from "./components/Input";
 import useTranslate from "./hooks/useTranslate";
 import axios from "./utils/axios";
 
+const LIMIT = 10;
+
 function App() {
   const [items, setItems] = useState([]);
   const [order, setOrder] = useState("createdAt");
   const [keyword, setKeyword] = useState("");
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [cursor, setCursor] = useState();
 
   // localeProvider에서 관리
   // const [locale, setLocale] = useState("ko");
@@ -24,11 +27,31 @@ function App() {
   const handleKeywordChange = (e) => setKeyword(e.target.value);
 
   const handleLoad = async (orderParams, searchParams) => {
-    const response = await axios("/foods", {params: {order: orderParams, search: searchParams}});
-    const {foods} = response.data;
+    const response = await axios("/foods", {
+      params: {
+        order: orderParams,
+        search: searchParams,
+        limit: LIMIT,
+      },
+    });
+    const {foods, paging} = response.data;
     setItems(foods);
+    setCursor(paging.nextCursor);
   };
 
+  const handleLoadMore = async () => {
+    const response = await axios("/foods", {
+      params: {
+        order,
+        search: keyword,
+        limit: LIMIT,
+        cursor,
+      },
+    });
+    const {foods, paging} = response.data;
+    setItems((prevItems) => [...prevItems, ...foods]);
+    setCursor(paging.nextCursor);
+  };
   // filter가 새 배열을 만들기 때문에 sort가 원본 items를 바꾸지 않음
   //const resultItems = items
   // 제목 또는 내용에 검색어가 포함된 음식만
@@ -87,6 +110,7 @@ function App() {
         </div>
       </div>
       <FoodList items={items} onUpdate={handleUpdate} onDelete={handleDelete} />
+      {cursor && <Button onClick={handleLoadMore}>더 불러오기</Button>}
     </Layout>
   );
 }
