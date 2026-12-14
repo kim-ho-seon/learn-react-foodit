@@ -59,15 +59,17 @@ function App() {
   // 최신순 또는 칼로리순으로 내림차순 정렬
   // .sort((a, b) => b[order] - a[order]);
 
-  const handleCreate = (data) => {
-    const now = new Date();
-    const newItem = {
-      id: items.length + 1,
-      ...data,
-      createdAt: now.valueOf(),
-      updatedAt: now.valueOf(),
-    };
-    setItems((prevItems) => [newItem, ...prevItems]);
+  const handleCreate = async (data) => {
+    // const now = new Date();
+    // const newItem = {
+    //   id: items.length + 1,
+    //   ...data,
+    //   createdAt: now.valueOf(),
+    //   updatedAt: now.valueOf(),
+    // };
+    const response = await axios.post("/foods", data);
+    const {food} = response.data;
+    setItems((prevItems) => [food, ...prevItems]);
     setIsCreateModalOpen(false);
   };
 
