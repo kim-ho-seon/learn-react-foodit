@@ -1,6 +1,5 @@
 import {useState} from "react";
 import FoodList from "./components/FoodList";
-import mockItems from "./mock.json";
 import Modal from "./components/Modal";
 import CreateFoodForm from "./components/CreateFoodForm";
 import Button from "./components/Button";
@@ -8,9 +7,10 @@ import styles from "./App.module.css";
 import Layout from "./components/Layout";
 import Input from "./components/Input";
 import useTranslate from "./hooks/useTranslate";
+import axios from "./utils/axios";
 
 function App() {
-  const [items, setItems] = useState(mockItems);
+  const [items, setItems] = useState([]);
   const [order, setOrder] = useState("createdAt");
   const [keyword, setKeyword] = useState("");
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
@@ -30,6 +30,12 @@ function App() {
     .sort((a, b) => b[order] - a[order]);
 
   const handleKeywordChange = (e) => setKeyword(e.target.value);
+
+  const handleLoad = async () => {
+    const response = await axios("/foods");
+    const {foods} = response.data;
+    setItems(foods);
+  };
 
   const handleCreate = (data) => {
     const now = new Date();
@@ -78,6 +84,7 @@ function App() {
         </div>
       </div>
       <FoodList items={resultItems} onUpdate={handleUpdate} onDelete={handleDelete} />
+      <button onClick={handleLoad}>불러오기</button>
     </Layout>
   );
 }
