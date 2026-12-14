@@ -9,11 +9,6 @@ import useTranslate from "../hooks/useTranslate";
 export default function EditFoodForm({initialValue, onSubmit}) {
   const inputRef = useRef(null);
   const t = useTranslate();
-  const submit = (formData) => {
-    const data = Object.fromEntries(formData.entries());
-    // console.log(data);
-    onSubmit(data);
-  };
 
   useEffect(() => {
     if (inputRef.current) {
@@ -21,7 +16,7 @@ export default function EditFoodForm({initialValue, onSubmit}) {
     }
   }, []);
   return (
-    <form className={styles.form} action={submit}>
+    <form className={styles.form} action={onSubmit}>
       <div className={styles.container}>
         <img className={styles.image} src={placeholderImage} alt="image" />
         <div className={styles.inputContainer}>

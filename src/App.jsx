@@ -73,16 +73,13 @@ function App() {
     setIsCreateModalOpen(false);
   };
 
-  const handleUpdate = (id, data) => {
-    const targetIndex = items.findIndex((item) => item.id === id);
-    const now = new Date();
-    const newItem = {
-      ...items[targetIndex],
-      ...data,
-      updatedAt: now.valueOf(),
-    };
-    const newItems = [...items.slice(0, targetIndex), newItem, ...items.slice(targetIndex + 1)];
-    setItems(newItems);
+  const handleUpdate = async (id, data) => {
+    const response = await axios.patch(`/foods/${id}`, data);
+    const {food} = response.data;
+    setItems((prevItems) => {
+      const targetIndex = prevItems.findIndex((item) => item.id === id);
+      return [...prevItems.slice(0, targetIndex), food, ...prevItems.slice(targetIndex + 1)];
+    });
   };
 
   const handleDelete = (id) => {
