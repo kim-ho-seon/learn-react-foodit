@@ -1,4 +1,4 @@
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import FoodList from "./components/FoodList";
 import Modal from "./components/Modal";
 import CreateFoodForm from "./components/CreateFoodForm";
@@ -66,6 +66,10 @@ function App() {
     setItems(nextItems);
   };
 
+  useEffect(() => {
+    handleLoad();
+  }, []);
+
   return (
     <Layout>
       <div className={styles.header}>
@@ -84,7 +88,6 @@ function App() {
         </div>
       </div>
       <FoodList items={resultItems} onUpdate={handleUpdate} onDelete={handleDelete} />
-      <button onClick={handleLoad}>불러오기</button>
     </Layout>
   );
 }
