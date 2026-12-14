@@ -23,17 +23,16 @@ function App() {
 
   const handleKeywordChange = (e) => setKeyword(e.target.value);
 
-  const handleLoad = async (orderParams) => {
-    const response = await axios("/foods", {params: {order: orderParams}});
+  const handleLoad = async (orderParams, searchParams) => {
+    const response = await axios("/foods", {params: {order: orderParams, search: searchParams}});
     const {foods} = response.data;
     setItems(foods);
   };
 
-  // 검색어가 제목 또는 내용에 포함된 음식만 (정렬은 서버에서 order로 처리)
   // filter가 새 배열을 만들기 때문에 sort가 원본 items를 바꾸지 않음
-  const resultItems = items
-    // 제목 또는 내용에 검색어가 포함된 음식만
-    .filter((item) => item.title.includes(keyword) || item.content.includes(keyword));
+  //const resultItems = items
+  // 제목 또는 내용에 검색어가 포함된 음식만
+  //.filter((item) => item.title.includes(keyword) || item.content.includes(keyword));
   // 최신순 또는 칼로리순으로 내림차순 정렬
   // .sort((a, b) => b[order] - a[order]);
 
@@ -67,8 +66,8 @@ function App() {
   };
 
   useEffect(() => {
-    handleLoad(order);
-  }, [order]);
+    handleLoad(order, keyword);
+  }, [order, keyword]);
 
   return (
     <Layout>
@@ -87,7 +86,7 @@ function App() {
           </Modal>
         </div>
       </div>
-      <FoodList items={resultItems} onUpdate={handleUpdate} onDelete={handleDelete} />
+      <FoodList items={items} onUpdate={handleUpdate} onDelete={handleDelete} />
     </Layout>
   );
 }
