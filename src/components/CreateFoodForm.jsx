@@ -1,10 +1,10 @@
 import {useEffect, useRef} from "react";
 import Button from "./Button";
 import styles from "./CreateFoodForm.module.css";
-import placeholderImage from "../assets/placeholder.png";
 import Input from "./Input";
 import Textarea from "./Textarea";
 import useTranslate from "../hooks/useTranslate";
+import FileInput from "./FileInput";
 
 export default function CreateFoodForm({onSubmit}) {
   // title input의 실제 DOM 노드에 접근하기 위한 ref
@@ -26,7 +26,7 @@ export default function CreateFoodForm({onSubmit}) {
   return (
     <form className={styles.form} action={onSubmit}>
       <div className={styles.container}>
-        <img className={styles.image} src={placeholderImage} alt="image" />
+        <FileInput name="imgFile" />
         <div className={styles.inputContainer}>
           <div className={styles.titleContainer}>
             <Input className={styles.title} type="text" name="title" placeholder={t("enter food name placeholder")} ref={inputRef} />

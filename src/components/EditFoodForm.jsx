@@ -2,9 +2,9 @@ import {useEffect, useRef} from "react";
 import Button from "./Button";
 import Input from "./Input";
 import Textarea from "./Textarea";
-import placeholderImage from "../assets/placeholder.png";
 import styles from "./EditFoodForm.module.css";
 import useTranslate from "../hooks/useTranslate";
+import FileInput from "./FileInput";
 
 export default function EditFoodForm({initialValue, onSubmit}) {
   const inputRef = useRef(null);
@@ -18,7 +18,7 @@ export default function EditFoodForm({initialValue, onSubmit}) {
   return (
     <form className={styles.form} action={onSubmit}>
       <div className={styles.container}>
-        <img className={styles.image} src={placeholderImage} alt="image" />
+        <FileInput name="imgFile" />
         <div className={styles.inputContainer}>
           <div className={styles.titleContainer}>
             <Input
