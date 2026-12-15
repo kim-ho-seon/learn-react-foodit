@@ -1,6 +1,6 @@
 import {useState} from "react";
 import Modal from "./Modal";
-import EditFoodForm from "./EditFoodForm";
+import FoodForm from "./FoodForm";
 import Button from "./Button";
 import placeholderImage from "../assets/placeholder.png";
 import styles from "./FoodList.module.css";
@@ -30,7 +30,7 @@ function FoodListItem({item, onUpdate, onDelete}) {
               {t("edit button")}
             </Button>
             <Modal title={t("edit calories")} isOpen={isEditModalOpen} onClose={() => setIsEditModalOpen(false)}>
-              <EditFoodForm initialValue={item} onSubmit={handleEditFormSubmit} />
+              <FoodForm initialValue={item} onSubmit={handleEditFormSubmit} />
             </Modal>
             <Button variant="outlineSecondary" onClick={() => onDelete(item.id)}>
               {t("delete button")}

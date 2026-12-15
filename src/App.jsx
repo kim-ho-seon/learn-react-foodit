@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
 import FoodList from "./components/FoodList";
 import Modal from "./components/Modal";
-import CreateFoodForm from "./components/CreateFoodForm";
+import FoodForm from "./components/FoodForm";
 import Button from "./components/Button";
 import styles from "./App.module.css";
 import Layout from "./components/Layout";
@@ -104,7 +104,7 @@ function App() {
           </button>
           <Button onClick={() => setIsCreateModalOpen(true)}>{t("create button")}</Button>
           <Modal title={t("add calories")} isOpen={isCreateModalOpen} onClose={() => setIsCreateModalOpen(false)}>
-            <CreateFoodForm onSubmit={handleCreate} />
+            <FoodForm onSubmit={handleCreate} />
           </Modal>
         </div>
       </div>

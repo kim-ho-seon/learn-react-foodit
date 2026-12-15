@@ -2,11 +2,11 @@ import {useEffect, useRef} from "react";
 import Button from "./Button";
 import Input from "./Input";
 import Textarea from "./Textarea";
-import styles from "./EditFoodForm.module.css";
+import styles from "./FoodForm.module.css";
 import useTranslate from "../hooks/useTranslate";
 import FileInput from "./FileInput";
 
-export default function EditFoodForm({initialValue, onSubmit}) {
+export default function FoodForm({initialValue = {title: "", imgUrl: "", calorie: "", content: ""}, onSubmit}) {
   const inputRef = useRef(null);
   const t = useTranslate();
 
