@@ -1,14 +1,23 @@
-import {useEffect, useState} from "react";
+import {useEffect, useRef, useState} from "react";
 import placeholder from "../assets/placeholder.png";
 
 export default function FileInput({name, initialPreview}) {
   const [file, setFile] = useState();
   const [preview, setPreview] = useState(initialPreview);
+  const inputRef = useRef();
 
   const handleChange = (e) => {
     const nextFile = e.target.files[0];
     setFile(nextFile);
   };
+
+  const handleClear = () => {
+    setFile(null);
+    if (inputRef.current) {
+      inputRef.current.value = "";
+    }
+  };
+
   useEffect(() => {
     if (!file) {
       setPreview(initialPreview);
@@ -23,8 +32,13 @@ export default function FileInput({name, initialPreview}) {
   }, [file, initialPreview]);
   return (
     <>
-      <input type="file" name={name} onChange={handleChange} />
+      <input type="file" name={name} onChange={handleChange} ref={inputRef} />
       <img src={preview || placeholder} alt={""} />
+      {file && (
+        <button type="button" onClick={handleClear}>
+          X
+        </button>
+      )}
     </>
   );
 }
