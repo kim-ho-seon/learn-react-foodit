@@ -18,7 +18,7 @@ export default function FoodForm({initialValue = {title: "", imgUrl: "", calorie
   return (
     <form className={styles.form} action={onSubmit}>
       <div className={styles.container}>
-        <FileInput name="imgFile" />
+        <FileInput name="imgFile" initialPreview={initialValue.imgUrl} />
         <div className={styles.inputContainer}>
           <div className={styles.titleContainer}>
             <Input
