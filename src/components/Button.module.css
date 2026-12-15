@@ -12,6 +12,10 @@
   color: #fff;
 }
 
+.primary:disabled{
+ background-color: #999;
+}
+
 .outlinePrimary,
 .outlineSecondary {
   padding: 6px 12px;
